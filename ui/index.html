@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NBA Props</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="title">NBA Props</div>
+    <div class="controls">
+      <button id="filters-btn" class="btn-simple">Filters</button>
+      <span id="last-updated" class="meta">--</span>
+    </div>
+  </header>
+
+  <section class="filters" id="filters-panel" style="display: none;">
+    <label>
+      Player
+      <input type="text" id="filter-player" placeholder="Search..." />
+    </label>
+    <label>
+      Stat
+      <select id="filter-stat">
+        <option value="">All</option>
+      </select>
+    </label>
+    <label>
+      Min Win %
+      <input type="number" id="filter-win" min="0" max="100" step="1" placeholder="0" />
+    </label>
+    <label>
+      Min Edge %
+      <input type="number" id="filter-edge" min="0" max="100" step="1" placeholder="0" />
+    </label>
+  </section>
+
+  <main>
+    <div class="list-header">
+      <div class="col player-col sortable" data-sort="player">
+        Player Prop
+        <span class="sort-indicator"></span>
+      </div>
+      <div class="col win-col sortable" data-sort="win">
+        Win %
+        <span class="sort-indicator"></span>
+      </div>
+      <div class="col ev-col sortable" data-sort="edge">
+        EV Edge
+        <span class="sort-indicator"></span>
+      </div>
+      <div class="col line-col sortable" data-sort="line">
+        Line
+        <span class="sort-indicator"></span>
+      </div>
+      <div class="col rec-col">Explanation</div>
+    </div>
+    <div id="props-list" class="list">
+      <div id="loading-indicator" class="loading-container">
+        <div class="spinner"></div>
+        <div class="loading-text" id="loading-progress-text">Loading props...</div>
+      </div>
+      <noscript>
+        <div style="padding: 40px; text-align: center; color: #93a7c7;">
+          JavaScript is required for this application to work.
+        </div>
+      </noscript>
+    </div>
+  </main>
+
+
+  <script src="js/app.js"></script>
+</body>
+</html>
+

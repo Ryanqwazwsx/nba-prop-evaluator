@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: nba-prop-evaluator
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: OPENBLAS_NUM_THREADS
+        value: 1
+      - key: OMP_NUM_THREADS
+        value: 1
+      - key: SCIPY_THREADING
+        value: 0
+      - key: API_SPORTS_KEY
+        sync: false
+      - key: ODDS_API_KEY
+        sync: false
+

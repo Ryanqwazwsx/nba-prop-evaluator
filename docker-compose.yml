@@ -1,0 +1,51 @@
+# Production-grade Docker Compose for NBA Prop Prediction Engine
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: nba-prop-evaluator-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: nba_prop_evaluator
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - nba-network
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nba-prop-evaluator-app
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/nba_prop_evaluator
+      PYTHONUNBUFFERED: 1
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/app/app
+      - ./data:/app/data
+      - ./model:/app/model
+      - ./logs:/app/logs
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - nba-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  nba-network:
+    driver: bridge
